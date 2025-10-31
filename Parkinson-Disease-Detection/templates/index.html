@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parkinson's Disease Detection</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🧠 Parkinson's Disease Detection System</h1>
+      </header>
+
+      <div class="content">
+        <div class="info-section">
+          <h2>About This System</h2>
+          <p>
+            This system uses machine learning models trained on voice
+            measurements to detect Parkinson's disease. The models analyze 22
+            different voice features to make predictions.
+          </p>
+          <div class="stats">
+            <div class="stat-card">
+              <h3>7</h3>
+              <p>DL Models</p>
+            </div>
+            <div class="stat-card">
+              <h3>22</h3>
+              <p>Voice Features</p>
+            </div>
+            <div class="stat-card">
+              <h3>195</h3>
+              <p>Training Samples</p>
+            </div>
+            <div class="stat-card">
+              <h3>~80%</h3>
+              <p>Test Accuracy</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prediction-section">
+          <h2>Make a Prediction</h2>
+
+          <div class="model-selector">
+            <label for="model-select">Select Model:</label>
+            <select id="model-select">
+              {% for model in models %}
+              <option value="{{ model }}">{{ model }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="sample-buttons">
+            <button
+              onclick="loadSampleData('healthy')"
+              class="btn btn-secondary"
+            >
+              Load Healthy Sample
+            </button>
+            <button
+              onclick="loadSampleData('parkinsons')"
+              class="btn btn-secondary"
+            >
+              Load Parkinson's Sample
+            </button>
+            <button onclick="compareAllModels()" class="btn btn-secondary">
+              Compare All Models
+            </button>
+            <button onclick="clearForm()" class="btn btn-secondary">
+              Clear Form
+            </button>
+          </div>
+
+          <form id="prediction-form">
+            <div class="features-grid">
+              {% for feature in feature_names %}
+              <div class="feature-input">
+                <label for="feature-{{ loop.index0 }}">{{ feature }}</label>
+                <input
+                  type="number"
+                  id="feature-{{ loop.index0 }}"
+                  name="{{ feature }}"
+                  step="any"
+                  required
+                />
+              </div>
+              {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Predict</button>
+          </form>
+
+          <div id="result" class="result hidden">
+            <h3>Prediction Result</h3>
+            <div id="result-content"></div>
+          </div>
+
+          <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyzing...</p>
+          </div>
+        </div>
+
+        <div class="dataset-info">
+          <h2>Dataset Information</h2>
+          <div class="info-grid">
+            <div class="info-card">
+              <h4>📊 Dataset Source</h4>
+              <p>
+                UCI Machine Learning Repository - Parkinson's Disease Dataset
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>🎯 Classification Task</h4>
+              <p>Binary Classification: Healthy (0) vs Parkinson's (1)</p>
+            </div>
+            <div class="info-card">
+              <h4>📈 Features</h4>
+              <p>
+                22 voice measurements including frequency, jitter, shimmer, and
+                nonlinear measures
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>🔬 Data Collection</h4>
+              <p>
+                Voice recordings from 31 people, 23 with Parkinson's disease
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>🎯 Model Performance</h4>
+              <p>
+                Random Forest with calibrated probabilities. Test accuracy:
+                ~80%. Regularized to prevent overfitting.
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>⚠️ Important Note</h4>
+              <p>
+                This is a demonstration tool. Predictions should not be used for
+                medical diagnosis. Always consult healthcare professionals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Developed using UCI Parkinson's Disease Dataset | Multiple ML
+          Algorithms
+        </p>
+        <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8">
+          ⚠️ This is a demonstration system for educational purposes only. Not
+          for medical diagnosis.
+        </p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
